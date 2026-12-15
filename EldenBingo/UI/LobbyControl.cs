@@ -40,6 +40,14 @@ namespace EldenBingo.UI
             _chatTextBox.PlaceholderText = LocalizationManager.GetString("Send a message");
             _adminInfoLabel.Text = LocalizationManager.GetString("AdminSpectator Info: Check/count actions are made on behalf of selection's team");
             adminControl1?.ApplyLocalization();
+            _clientList?.ApplyLocalization();
+            if (Client?.Room != null)
+            {
+                var match = Client.Room.Match;
+                _matchStatusLabel.Text = Match.MatchStatusToString(match.MatchStatus, match.Paused, out var color, localized: true);
+                _matchStatusLabel.ForeColor = color;
+            }
+            _popout?.ApplyLocalization();
         }
 
         public static UserInRoom? CurrentlyOnBehalfOfUser
@@ -652,7 +660,7 @@ namespace EldenBingo.UI
         {
             void update()
             {
-                _matchStatusLabel.Text = Match.MatchStatusToString(match.MatchStatus, match.Paused, out var color);
+                _matchStatusLabel.Text = Match.MatchStatusToString(match.MatchStatus, match.Paused, out var color, localized: true);
                 _matchStatusLabel.ForeColor = color;
                 if (_lastMatchStatus != match.MatchStatus || _lastPaused != match.Paused)
                 {

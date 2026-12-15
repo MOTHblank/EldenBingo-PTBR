@@ -20,19 +20,10 @@ public class LocalizationCoverageTests
     {
         "MainForm.Designer.cs|toolStrip1",
         "MainForm.Designer.cs|Elden Bingo",
-        "UI/CreateLobbyForm.Designer.cs|(optional)",
-        "UI/CreateLobbyForm.Designer.cs|Admin Password:",
-        "UI/CreateLobbyForm.Designer.cs|User Info",
-        "UI/CreateLobbyForm.Designer.cs|Room Info",
-        "UI/CreateLobbyForm.Designer.cs|Seed: 0",
-        "UI/ClientListControl.Designer.cs|Ban user from lobby",
-        "UI/ClientListControl.Designer.cs|Promote to admin",
         "UI/KeywordColorsEditorForm.Designer.cs|toolStrip1",
         "UI/SettingsDialog.Designer.cs|X:",
         "UI/SettingsDialog.Designer.cs|Y:",
         "UI/SettingsDialog.Designer.cs|FontName",
-        "UI/SettingsDialog.Designer.cs|(%x% active rules)",
-        "UI/SetTeamNameDialog.Designer.cs|Team name (leave blank to reset):",
         "UI/KeybindingControl.Designer.cs|ButtonName",
         "UI/KeybindingControl.Designer.cs|X"
     };
@@ -84,7 +75,7 @@ public class LocalizationCoverageTests
                     IdentifierNameSyntax identifier => identifier.Identifier.ValueText,
                     _ => ""
                 };
-                if (name is not ("Text" or "ToolTipText" or "PlaceholderText") ||
+                if (name is not ("Text" or "ToolTipText" or "PlaceholderText" or "HeaderText") ||
                     assignment.Right is not LiteralExpressionSyntax literal ||
                     !literal.IsKind(SyntaxKind.StringLiteralExpression))
                     continue;

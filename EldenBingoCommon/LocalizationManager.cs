@@ -217,6 +217,7 @@ namespace EldenBingoCommon
             { "English", "Inglês (English)" },
             { "Portuguese (Brazil)", "Português (Brasil)" },
             { "Change Team Name", "Mudar Nome da Equipe" },
+            { "Hosting port:", "Porta de hospedagem:" },
             { "(optional)", "(opcional)" },
             { "Admin Password:", "Senha de administrador:" },
             { "User Info", "Dados do usuário" },

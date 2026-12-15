@@ -103,6 +103,7 @@ namespace EldenBingo
             _lobbyPage.Text = LocalizationManager.GetString("Lobby");
             _lobbyControl?.ApplyLocalization();
             updateStatusString();
+            updateStatusString();
         }
 
         private void InitializeLanguageMenu()
@@ -352,7 +353,7 @@ namespace EldenBingo
             if (_client?.IsConnected != true && !_connecting)
                 return;
 
-            var res = MessageBox.Show(this, "Disconnect from server?", Application.ProductName, MessageBoxButtons.YesNo, MessageBoxIcon.Question);
+            var res = MessageBox.Show(this, LocalizationManager.GetString("Disconnect from server?"), Application.ProductName, MessageBoxButtons.YesNo, MessageBoxIcon.Question);
             if (res == DialogResult.Yes)
             {
                 _autoReconnect = false;
@@ -388,7 +389,7 @@ namespace EldenBingo
             if (_client?.IsConnected != true)
                 return;
 
-            var res = MessageBox.Show(this, "Leave current lobby?", Application.ProductName, MessageBoxButtons.YesNo, MessageBoxIcon.Question);
+            var res = MessageBox.Show(this, LocalizationManager.GetString("Leave current lobby?"), Application.ProductName, MessageBoxButtons.YesNo, MessageBoxIcon.Question);
             if (res == DialogResult.Yes)
             {
                 await _client.LeaveRoom();

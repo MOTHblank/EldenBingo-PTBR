@@ -45,7 +45,7 @@ namespace EldenBingo.Rendering
         public MapWindow() : this(MapWindowDefaultWidth, MapWindowDefaultHeight)
         { }
 
-        public MapWindow(uint width, uint height) : base("Map Window", width, height)
+        public MapWindow(uint width, uint height) : base(LocalizationManager.GetString("Map Window"), width, height)
         {
             Instance = this;
             FramerateLimit = (uint)Math.Max(0, Properties.Settings.Default.MapFramerateLimit);
@@ -250,7 +250,7 @@ namespace EldenBingo.Rendering
         private void onInitializingDrawables(object? sender, EventArgs e)
         {
             Clear(new SFML.Graphics.Color(96, 96, 96));
-            var text = new Text(Font, "Textures loading...", 15);
+            var text = new Text(Font, LocalizationManager.GetString("Textures loading..."), 15);
             var viewSize = GetView().Size;
             var textSize = text.GetGlobalBounds();
             text.Position = new Vector2f((viewSize.X - textSize.Width) * 0.5f, (viewSize.Y - textSize.Height) * 0.5f);

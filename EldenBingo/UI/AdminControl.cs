@@ -138,7 +138,7 @@ namespace EldenBingo.UI
         private async void _stopMatchButton_Click(object sender, EventArgs e)
         {
             clearFocus();
-            if (MessageBox.Show("Stop match? The match will end immediately", "Stop match", MessageBoxButtons.YesNo, MessageBoxIcon.Question) == DialogResult.Yes)
+            if (MessageBox.Show(LocalizationManager.GetString("Stop match? The match will end immediately"), LocalizationManager.GetString("Stop match"), MessageBoxButtons.YesNo, MessageBoxIcon.Question) == DialogResult.Yes)
                 await tryChangeMatchStatus(MatchStatus.Finished);
         }
 
@@ -273,7 +273,7 @@ namespace EldenBingo.UI
                 _startMatchButton.Enabled = admin && !matchStarted;
                 _pauseMatchButton.Enabled = admin && matchStarted;
                 if (admin)
-                    _pauseMatchButton.Text = Client?.Room != null && Client.Room.Match.Paused ? "Unpause Match" : "Pause Match";
+                    _pauseMatchButton.Text = Client?.Room != null && Client.Room.Match.Paused ? LocalizationManager.GetString("Unpause Match") : LocalizationManager.GetString("Pause Match");
                 _stopMatchButton.Enabled = admin && matchStarted;
             }
             if (InvokeRequired)

@@ -9,8 +9,15 @@ namespace EldenBingo.UI
         public ClientListControl()
         {
             InitializeComponent();
+            ApplyLocalization();
             var factor = this.DefaultScaleFactors();
             _clientList.ItemHeight = Convert.ToInt32(20f * factor.Height);
+        }
+
+        public void ApplyLocalization()
+        {
+            _banPlayerToolStripMenuItem.Text = LocalizationManager.GetString("Ban user from lobby");
+            _promoteToAdminToolStripMenuItem.Text = LocalizationManager.GetString("Promote to admin");
         }
 
         public UserInRoom? SelectedUser => _clientList?.SelectedItem as UserInRoom;

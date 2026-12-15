@@ -18,10 +18,15 @@ namespace EldenBingo.UI
 
         private Color ChromaKey = Color.FromArgb(36, 31, 28);
 
+        public void ApplyLocalization()
+        {
+            Text = LocalizationManager.GetString("Bingo Board");
+        }
+
         public PopoutBoardForm()
         {
             InitializeComponent();
-            Text = LocalizationManager.GetString("Bingo Board");
+            ApplyLocalization();
             SetStyle(ControlStyles.AllPaintingInWmPaint | ControlStyles.UserPaint | ControlStyles.DoubleBuffer, true);
             AutoScaleMode = AutoScaleMode.None;
             BackColor = ChromaKey;
