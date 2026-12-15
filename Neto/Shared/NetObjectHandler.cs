@@ -208,7 +208,7 @@ namespace Neto.Shared
         private class PacketResolver : IFormatterResolver
         {
             private Func<string, Type?> _typeFromStringFunc;
-            private IMessagePackFormatter<Packet>? _cachedFormatter;
+            private IMessagePackFormatter<Packet?>? _cachedFormatter;
 
             public PacketResolver(Func<string, Type?> getTypeFromStringFunc)
             {

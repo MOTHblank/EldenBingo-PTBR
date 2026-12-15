@@ -3,13 +3,17 @@ using MessagePack.Formatters;
 
 namespace Neto.Shared
 {
-    public class PacketFormatter : IMessagePackFormatter<Packet>
+    public class PacketFormatter : IMessagePackFormatter<Packet?>
     {
-        private Func<string, Type?> _typeFromStringFunc;
+        private readonly Func<string, Type?> _typeFromStringFunc;
+
+        // Used by formatter discovery; network code supplies its registered-type resolver explicitly.
+        internal PacketFormatter() : this(_ => null)
+        { }
 
         public PacketFormatter(Func<string, Type?> getTypeFromStringFunc)
         {
-            _typeFromStringFunc = getTypeFromStringFunc;
+            _typeFromStringFunc = getTypeFromStringFunc ?? throw new ArgumentNullException(nameof(getTypeFromStringFunc));
         }
 
         public Packet Deserialize(ref MessagePackReader reader, MessagePackSerializerOptions options)
@@ -25,6 +29,8 @@ namespace Neto.Shared
 
                 var packetType = (PacketTypes)reader.ReadByte();
                 var objectCount = reader.ReadInt32();
+                if (objectCount != (arrayCount - 2) / 2)
+                    throw new MessagePackSerializationException("Packet object count does not match array length.");
                 var objects = new List<object>();
                 for (int i = 0; i < objectCount; ++i)
                 {
@@ -46,8 +52,9 @@ namespace Neto.Shared
             }
         }
 
-        public void Serialize(ref MessagePackWriter writer, Packet packet, MessagePackSerializerOptions options)
+        public void Serialize(ref MessagePackWriter writer, Packet? packet, MessagePackSerializerOptions options)
         {
+            ArgumentNullException.ThrowIfNull(packet);
             var objectsToSend = packet.Objects;
             if (objectsToSend == null)
                 throw new ArgumentNullException("Objects are null");
@@ -62,7 +69,6 @@ namespace Neto.Shared
                 writer.Write(dataType);
                 MessagePackSerializer.Serialize(o.GetType(), ref writer, o, noCompressionOptions);
             }
-            //writer.Flush();
         }
     }
 }
