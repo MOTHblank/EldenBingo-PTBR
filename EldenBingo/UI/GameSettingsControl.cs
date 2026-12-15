@@ -8,6 +8,15 @@ namespace EldenBingo.UI
         public GameSettingsControl()
         {
             InitializeComponent();
+            label1.Text = LocalizationManager.GetString("Random seed:");
+            _classLimitCheckBox.Text = LocalizationManager.GetString("Limit starting classes:");
+            label2.Text = LocalizationManager.GetString("Max squares in same category:");
+            label3.Text = LocalizationManager.GetString("Preparation time:");
+            label4.Text = LocalizationManager.GetString("seconds");
+            button1.Text = LocalizationManager.GetString("Reset");
+            label5.Text = LocalizationManager.GetString("Bonus points for bingo:");
+            label6.Text = LocalizationManager.GetString("Board size:");
+            _lockoutCheckBox.Text = LocalizationManager.GetString("Lockout");
             fillBoardSizeList();
             fillClassList();
             updateEnabling();
@@ -81,7 +90,9 @@ namespace EldenBingo.UI
             {
                 if (cl == null)
                     continue;
-                _classesListBox.Items.Add(StringHelper.AddSpacesBeforeCapitals(cl.ToString()));
+                _classesListBox.Items.Add(LocalizationManager.IsPtBr
+                    ? LocalizationManager.GetEldenRingClassName((EldenRingClasses)cl)
+                    : StringHelper.AddSpacesBeforeCapitals(cl.ToString()));
             }
         }
 

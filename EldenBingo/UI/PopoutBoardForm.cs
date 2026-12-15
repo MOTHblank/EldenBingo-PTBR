@@ -1,4 +1,5 @@
-﻿using EldenBingo.Util;
+using EldenBingoCommon;
+using EldenBingo.Util;
 using Neto.Shared;
 
 namespace EldenBingo.UI
@@ -20,6 +21,7 @@ namespace EldenBingo.UI
         public PopoutBoardForm()
         {
             InitializeComponent();
+            Text = LocalizationManager.GetString("Bingo Board");
             SetStyle(ControlStyles.AllPaintingInWmPaint | ControlStyles.UserPaint | ControlStyles.DoubleBuffer, true);
             AutoScaleMode = AutoScaleMode.None;
             BackColor = ChromaKey;

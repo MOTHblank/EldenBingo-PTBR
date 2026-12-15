@@ -1,4 +1,5 @@
-﻿using EldenBingo.Settings;
+using EldenBingoCommon;
+using EldenBingo.Settings;
 using Newtonsoft.Json;
 using System.ComponentModel;
 
@@ -14,6 +15,16 @@ namespace EldenBingo.UI
         {
             _colors = new BindingList<KeywordColor>();
             InitializeComponent();
+            _helpButton.Text = LocalizationManager.GetString("Help");
+            _okButton.Text = LocalizationManager.GetString("OK");
+            _cancelButton.Text = LocalizationManager.GetString("Cancel");
+            KeywordColumn.HeaderText = LocalizationManager.GetString("Keyword");
+            ColorColumn.HeaderText = LocalizationManager.GetString("Color");
+            _newToolstripButton.ToolTipText = LocalizationManager.GetString("New Ruleset...");
+            _openToolstripButton.ToolTipText = LocalizationManager.GetString("Open Ruleset...");
+            _saveToolstripButton.ToolTipText = LocalizationManager.GetString("Save Ruleset To File...");
+            _helpText.Text = LocalizationManager.GetString("The first rule (top to bottom) with a keyword found in a square's text (case-insensitive) will be used to color that square's text");
+            Text = LocalizationManager.GetString("Keyword Colors Editor");
             updateButtonsAvailability();
         }
 
@@ -85,7 +96,7 @@ namespace EldenBingo.UI
             {
                 if (string.IsNullOrWhiteSpace(_colors[i].Keyword))
                 {
-                    dataGridView1.Rows[i].ErrorText = "No keyword set";
+                    dataGridView1.Rows[i].ErrorText = LocalizationManager.GetString("No keyword set");
                     success = false;
                 }
                 else

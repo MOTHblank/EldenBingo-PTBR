@@ -1,10 +1,15 @@
-﻿namespace EldenBingo.UI
+using EldenBingoCommon;
+namespace EldenBingo.UI
 {
     public partial class SetTeamNameDialog : Form
     {
         public SetTeamNameDialog()
         {
             InitializeComponent();
+            label1.Text = LocalizationManager.GetString("Team name (leave blank to reset):");
+            _cancelButton.Text = LocalizationManager.GetString("Cancel");
+            _okButton.Text = LocalizationManager.GetString("OK");
+            Text = LocalizationManager.GetString("Change Team Name");
             _teamNameTextBox.SelectAll();
         }
 
