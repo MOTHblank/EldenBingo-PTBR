@@ -6,30 +6,14 @@ namespace EldenBingo.Settings
     {
         internal static BingoGameSettings ReadFromSettings(Properties.Settings settings)
         {
-            var classes = new HashSet<EldenRingClasses>();
-            try
-            {
-                foreach (var classNumber in settings.GS_Classes.Split(","))
-                {
-                    if (int.TryParse(classNumber, out int val))
-                    {
-                        classes.Add((EldenRingClasses)val);
-                    }
-                }
-            }
-            catch
-            {
-                foreach (EldenRingClasses cl in Enum.GetValues(typeof(EldenRingClasses)))
-                {
-                    classes.Add(cl);
-                }
-            }
+            var (classes, numberOfClasses) = StartingClassSettings.Parse(
+                settings.GS_Classes, settings.GS_NumClasses);
             var gameSettings = new BingoGameSettings(
                 settings.GS_BoardSize,
                 settings.GS_Lockout,
                 settings.GS_RandomizeClasses,
                 classes,
-                settings.GS_NumClasses,
+                numberOfClasses,
                 settings.GS_CategoryLimit,
                 settings.GS_RandomSeed,
                 settings.GS_PreparationTime,
