@@ -117,6 +117,16 @@ Você pode marcar um quadrado com **color** e especificar uma cor como valor, se
 
 Tokens podem ser usados para criar quadrados mais dinâmicos. Crie um token envolvendo uma palavra com sinais de porcentagem (por exemplo %x%) e declare uma lista de possíveis substituições em uma matriz com o mesmo nome do token. Uma delas será escolhida aleatoriamente quando o quadrado for gerado. Você pode até ter múltiplos tokens no mesmo quadrado. Veja o exemplo na imagem acima.
 
+# Testes locais
+
+Com o SDK do .NET 8 instalado, execute na raiz do repositório:
+
+```bash
+dotnet test EldenBingo.Tests/EldenBingo.Tests.csproj
+```
+
+Os testes verificam a leitura de classes iniciais, chaves de tradução utilizadas em chamadas estáticas de localização, novas legendas literais do Designer e compatibilidade de placeholders (`{0}`, `%x%`, etc.). As exceções existentes de legendas do Designer estão registradas no teste de cobertura; novas legendas devem receber uma tradução ou uma exceção justificada. A verificação é estática: não garante que toda legenda esteja efetivamente conectada à troca de idioma em tempo de execução, nem cobre textos dinâmicos arbitrários.
+
 # Como criar uma Release
 Para gerar e publicar uma nova release do projeto **EldenBingo-PTBR**:
 
