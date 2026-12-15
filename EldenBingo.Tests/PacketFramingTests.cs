@@ -49,10 +49,11 @@ public class PacketFramingTests
     {
         var reader = new Reader();
         using var cancellation = new CancellationTokenSource();
-        using var stream = new ChunkedStream(reader.Encode(new Packet(PacketTypes.KeepAlive)));
+        var original = new Packet();
+        using var stream = new ChunkedStream(reader.Encode(original));
         var packet = Assert.Single(await reader.Read(stream, cancellation));
         Assert.NotNull(packet);
-        Assert.Equal(PacketTypes.KeepAlive, packet.PacketType);
+        Assert.Equal(original.PacketType, packet.PacketType);
         Assert.False(cancellation.IsCancellationRequested);
     }
 
