@@ -322,11 +322,10 @@ namespace Neto.Server
                 // was probably because the registration packet was formatted according
                 // to the old way (data + EndOfMessage) and therefore could not be
                 // parsed
-                if (!client.IsRegistered)
+                if (!client.IsRegistered && !client.CancellationToken.IsCancellationRequested)
                 {
                     kickLegacyClient(client);
                 }
-                checkRegistryTimer.Stop();
             };
             checkRegistryTimer.AutoReset = false;
             checkRegistryTimer.Enabled = true;
