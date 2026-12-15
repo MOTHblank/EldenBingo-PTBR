@@ -24,7 +24,7 @@ namespace EldenBingo.UI
 
             _volumeLabelInitial = LocalizationManager.GetString("Volume");
             _shadowLabelInitial = LocalizationManager.GetString("Square Shadow Opacity");
-            _numKeywordsLabelInitial = _numKeywordsLabel.Text;
+            _numKeywordsLabelInitial = LocalizationManager.GetString("(%x% active rules)");
             _keywordAlphaLabelInitial = LocalizationManager.GetString("Text Color Intensity");
 
             _keywordColors = new List<KeywordColor>(KeywordColorsJsonHelper.Colors);
@@ -50,7 +50,7 @@ namespace EldenBingo.UI
 
             groupBox5.Text = LocalizationManager.GetString("Server Hosting");
             _hostServerCheckBox.Text = LocalizationManager.GetString("Host a bingo server on launch");
-            label9.Text = LocalizationManager.GetString("Port:");
+            label9.Text = LocalizationManager.GetString("Hosting port:");
 
             groupBox10.Text = LocalizationManager.GetString("Application Updates");
             _checkUpdatesCheckBox.Text = LocalizationManager.GetString("Check for updates on startup");

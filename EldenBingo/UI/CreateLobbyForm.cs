@@ -14,13 +14,24 @@ namespace EldenBingo.UI
         public CreateLobbyForm(Client client, bool create)
         {
             InitializeComponent();
+            label1.Text = LocalizationManager.GetString("Room name:");
+            label2.Text = LocalizationManager.GetString("Nickname:");
+            _adminPasswordTextBox.PlaceholderText = LocalizationManager.GetString("(optional)");
+            label3.Text = LocalizationManager.GetString("Admin Password:");
+            label5.Text = LocalizationManager.GetString("Team:");
+            groupBox1.Text = LocalizationManager.GetString("User Info");
+            groupBox2.Text = LocalizationManager.GetString("Room Info");
+            _cancelButton.Text = LocalizationManager.GetString("Cancel");
+            _createButton.Text = LocalizationManager.GetString("OK");
+            _lobbySettingsButton.Text = LocalizationManager.GetString("Lobby Settings >>");
+            Text = LocalizationManager.GetString("Create Lobby");
             _initWidth = Width;
             _initHeight = Height;
             _client = client;
 
             if (!create)
             {
-                Text = "Join Lobby";
+                Text = LocalizationManager.GetString("Join Lobby");
                 _lobbySettingsButton.Visible = false;
                 Height -= _lobbySettingsButton.Height;
             }
@@ -40,12 +51,12 @@ namespace EldenBingo.UI
         {
             if (_gameSettingsControl != null)
             {
-                _seedLabel.Text = $"Seed: {_gameSettingsControl.CurrentSeed}";
+                _seedLabel.Text = LocalizationManager.GetString("Seed: ") + _gameSettingsControl.CurrentSeed;
                 _seedLabel.Visible = _gameSettingsControl.CurrentSeed != 0;
             }
             else
             {
-                _seedLabel.Text = $"Seed: {Properties.Settings.Default.GS_RandomSeed}";
+                _seedLabel.Text = LocalizationManager.GetString("Seed: ") + Properties.Settings.Default.GS_RandomSeed;
                 _seedLabel.Visible = Properties.Settings.Default.GS_RandomSeed != 0;
             }
         }
@@ -149,7 +160,7 @@ namespace EldenBingo.UI
         {
             if (string.IsNullOrWhiteSpace(_roomNameTextBox.Text))
             {
-                errorProvider1.SetError(_roomNameTextBox, "Room name not set");
+                errorProvider1.SetError(_roomNameTextBox, LocalizationManager.GetString("Room name not set"));
                 return false;
             }
             else
@@ -159,7 +170,7 @@ namespace EldenBingo.UI
 
             if (string.IsNullOrWhiteSpace(_nicknameTextBox.Text))
             {
-                errorProvider1.SetError(_nicknameTextBox, "Nickname not set");
+                errorProvider1.SetError(_nicknameTextBox, LocalizationManager.GetString("Nickname not set"));
                 return false;
             }
             else
@@ -185,13 +196,13 @@ namespace EldenBingo.UI
             {
                 Width = _gameSettingsControl.Location.X + _gameSettingsControl.Width + 20;
                 Height = Math.Max(Height, _gameSettingsControl.Location.Y + _gameSettingsControl.Height + 76);
-                _lobbySettingsButton.Text = "Lobby Settings <<";
+                _lobbySettingsButton.Text = LocalizationManager.GetString("Lobby Settings <<");
             }
             else
             {
                 Width = _initWidth;
                 Height = _initHeight;
-                _lobbySettingsButton.Text = "Lobby Settings >>";
+                _lobbySettingsButton.Text = LocalizationManager.GetString("Lobby Settings >>");
             }
         }
 

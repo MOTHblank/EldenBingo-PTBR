@@ -216,7 +216,28 @@ namespace EldenBingoCommon
             { "Language", "Idioma" },
             { "English", "Inglês (English)" },
             { "Portuguese (Brazil)", "Português (Brasil)" },
-            { "Change Team Name", "Mudar Nome da Equipe" }
+            { "Change Team Name", "Mudar Nome da Equipe" },
+            { "Hosting port:", "Porta de hospedagem:" },
+            { "(optional)", "(opcional)" },
+            { "Admin Password:", "Senha de administrador:" },
+            { "User Info", "Dados do usuário" },
+            { "Room Info", "Dados da sala" },
+            { "Seed: 0", "Semente: 0" },
+            { "Ban user from lobby", "Banir usuário da sala" },
+            { "Promote to admin", "Promover a administrador" },
+            { "(%x% active rules)", "(%x% regras ativas)" },
+            { "Team name (leave blank to reset):", "Nome da equipe (deixe em branco para redefinir):" },
+            { "Room name not set", "Nome da sala não informado" },
+            { "Nickname not set", "Apelido não informado" },
+            { "Invalid address", "Endereço inválido" },
+            { "Invalid port", "Porta inválida" },
+            { "No keyword set", "Palavra-chave não informada" },
+            { "Paused", "Pausada" },
+            { "Not Running", "Não iniciada" },
+            { "Starting...", "Iniciando..." },
+            { "Preparation", "Preparação" },
+            { "Running", "Em andamento" },
+            { "Match Finished", "Partida encerrada" }
         };
 
         public static string GetString(string key)

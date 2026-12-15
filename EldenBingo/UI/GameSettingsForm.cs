@@ -7,6 +7,9 @@ namespace EldenBingo.UI
         public GameSettingsForm()
         {
             InitializeComponent();
+            _cancelButton.Text = LocalizationManager.GetString("Cancel");
+            _okButton.Text = LocalizationManager.GetString("OK");
+            Text = LocalizationManager.GetString("Lobby Settings");
         }
 
         public BingoGameSettings Settings

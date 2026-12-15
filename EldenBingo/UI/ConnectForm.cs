@@ -1,10 +1,17 @@
-﻿namespace EldenBingo.UI
+using EldenBingoCommon;
+namespace EldenBingo.UI
 {
     public partial class ConnectForm : Form
     {
         public ConnectForm()
         {
             InitializeComponent();
+            label1.Text = LocalizationManager.GetString("Address:");
+            label2.Text = LocalizationManager.GetString("Port:");
+            _cancelButton.Text = LocalizationManager.GetString("Cancel");
+            _connectButton.Text = LocalizationManager.GetString("Connect");
+            _autoConnectCheckBox.Text = LocalizationManager.GetString("Auto-connect:");
+            Text = LocalizationManager.GetString("Connect To Bingo Server");
         }
 
         public string Address
@@ -61,7 +68,7 @@
         {
             if (string.IsNullOrWhiteSpace(_addressTextBox.Text))
             {
-                errorProvider1.SetError(_addressTextBox, "Invalid address");
+                errorProvider1.SetError(_addressTextBox, LocalizationManager.GetString("Invalid address"));
                 return false;
             }
             else
@@ -70,7 +77,7 @@
             }
             if (!int.TryParse(_portTextBox.Text, out int p) || p < 1 || p > 65535)
             {
-                errorProvider1.SetError(_portTextBox, "Invalid port");
+                errorProvider1.SetError(_portTextBox, LocalizationManager.GetString("Invalid port"));
                 return false;
             }
             else

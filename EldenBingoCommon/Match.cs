@@ -134,34 +134,34 @@ namespace EldenBingoCommon
             return $"{(negative ? "-" : string.Empty)}{hours.ToString("00")}:{minutes.ToString("00")}:{seconds.ToString("00")}";
         }
 
-        public static string MatchStatusToString(MatchStatus status, bool paused, out Color color)
+        public static string MatchStatusToString(MatchStatus status, bool paused, out Color color, bool localized = false)
         {
             if (paused)
             {
                 color = Color.Orange;
-                return "Paused";
+                return localized ? LocalizationManager.GetString("Paused") : "Paused";
             }
             switch (status)
             {
                 case MatchStatus.NotRunning:
                     color = Color.CadetBlue;
-                    return "Not Running";
+                    return localized ? LocalizationManager.GetString("Not Running") : "Not Running";
 
                 case MatchStatus.Starting:
                     color = Color.Orange;
-                    return "Starting...";
+                    return localized ? LocalizationManager.GetString("Starting...") : "Starting...";
                 
                 case MatchStatus.Preparation:
                     color = Color.BlueViolet;
-                    return "Preparation";
+                    return localized ? LocalizationManager.GetString("Preparation") : "Preparation";
 
                 case MatchStatus.Running:
                     color = Color.Green;
-                    return "Running";
+                    return localized ? LocalizationManager.GetString("Running") : "Running";
 
                 case MatchStatus.Finished:
                     color = Color.CadetBlue;
-                    return "Match Finished";
+                    return localized ? LocalizationManager.GetString("Match Finished") : "Match Finished";
             }
             color = Color.White;
             return string.Empty;

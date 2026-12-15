@@ -7,6 +7,9 @@ namespace EldenBingo.UI
         public ChangeTeamForm()
         {
             InitializeComponent();
+            _okButton.Text = LocalizationManager.GetString("OK");
+            _cancelButton.Text = LocalizationManager.GetString("Cancel");
+            Text = LocalizationManager.GetString("Change Team");
             initTeamComboBox();
         }
 
