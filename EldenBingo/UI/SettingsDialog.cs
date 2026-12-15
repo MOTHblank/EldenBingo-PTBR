@@ -324,7 +324,7 @@ namespace EldenBingo.UI
                 //Invalid y size
                 return false;
             }
-            if (!int.TryParse(_portTextBox.Text, out int port))
+            if (!int.TryParse(_portTextBox.Text, out int port) || port is < 1 or > 65535)
             {
                 //Invalid port
                 return false;
