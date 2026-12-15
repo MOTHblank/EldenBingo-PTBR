@@ -1,0 +1,30 @@
+# Keep shared packages aligned across the application, server and tests.
+version: 2
+updates:
+  - package-ecosystem: nuget
+    directories:
+      - /EldenBingo
+      - /EldenBingoCommon
+      - /EldenBingoServer
+      - /EldenBingoServerStandalone
+      - /InteractiveReadLine
+      - /Neto
+      - /EldenBingo.Tests
+    schedule:
+      interval: weekly
+    open-pull-requests-limit: 5
+    groups:
+      shared-packages:
+        applies-to: version-updates
+        group-by: dependency-name
+        patterns:
+          - MessagePack
+          - Newtonsoft.Json
+    ignore:
+      # Review major upgrades separately against .NET 8 and native rendering.
+      - dependency-name: System.ServiceProcess.ServiceController
+        update-types: ["version-update:semver-major"]
+      - dependency-name: Microsoft.Extensions.Configuration.CommandLine
+        update-types: ["version-update:semver-major"]
+      - dependency-name: SFML.Net
+        update-types: ["version-update:semver-major"]

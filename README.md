@@ -131,6 +131,18 @@ dotnet test EldenBingo.Tests/EldenBingo.Tests.csproj
 
 Os testes verificam a leitura de classes iniciais, chaves de tradução utilizadas em chamadas estáticas de localização, novas legendas literais do Designer e compatibilidade de placeholders (`{0}`, `%x%`, etc.). As exceções existentes de legendas do Designer estão registradas no teste de cobertura; novas legendas devem receber uma tradução ou uma exceção justificada. A verificação é estática: não garante que toda legenda esteja efetivamente conectada à troca de idioma em tempo de execução, nem cobre textos dinâmicos arbitrários.
 
+# Manutenção de dependências
+
+O arquivo `.github/dependabot.yml` configura a verificação semanal dos sete projetos .NET, incluindo os testes. Atualizações de versão de MessagePack e Newtonsoft.Json são agrupadas por pacote entre os projetos, quando compatíveis. Atualizações principais de SFML.Net, ServiceController e Configuration.CommandLine devem ser revisadas separadamente para preservar a compatibilidade com .NET 8.
+
+Para verificar vulnerabilidades conhecidas localmente, execute na raiz do repositório:
+
+```bash
+dotnet list EldenBingo.sln package --vulnerable --include-transitive
+```
+
+Revise o resultado, execute os testes locais e compile o cliente e o servidor antes de aprovar atualizações. A configuração não habilita automaticamente o Dependabot em forks: o proprietário pode ativar as atualizações de versão e os alertas de segurança nas configurações do GitHub. Não foram adicionados workflows de CodeQL nem de revisão de dependências.
+
 # Como criar uma Release
 Para gerar e publicar uma nova release do projeto **EldenBingo-PTBR**:
 
