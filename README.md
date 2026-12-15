@@ -117,6 +117,10 @@ Você pode marcar um quadrado com **color** e especificar uma cor como valor, se
 
 Tokens podem ser usados para criar quadrados mais dinâmicos. Crie um token envolvendo uma palavra com sinais de porcentagem (por exemplo %x%) e declare uma lista de possíveis substituições em uma matriz com o mesmo nome do token. Uma delas será escolhida aleatoriamente quando o quadrado for gerado. Você pode até ter múltiplos tokens no mesmo quadrado. Veja o exemplo na imagem acima.
 
+# Portas de conexão e hospedagem
+
+A porta de conexão é configurada ao conectar a um servidor. A porta usada para hospedar um servidor local é configurada em Configurações > Hospedagem de Servidor. Na primeira execução após a atualização, a porta de hospedagem é inicializada com o valor anteriormente compartilhado.
+
 # Testes locais
 
 Com o SDK do .NET 8 instalado, execute na raiz do repositório:

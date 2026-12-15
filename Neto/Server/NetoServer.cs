@@ -286,6 +286,12 @@ namespace Neto.Server
                 tcpClient.NoDelay = true;
                 TcpKeepAliveSettings.Apply(tcpClient);
                 tcpClient.GetStream().WriteTimeout = 10000;
+                if (tcpClient.Client.RemoteEndPoint is not IPEndPoint)
+                {
+                    tcpClient.Dispose();
+                    FireOnStatus("Could not establish IP endpoint. Dropping connection...");
+                    return;
+                }
                 var client = (CM)_clientModelConstructor.Invoke(new[] { tcpClient });
                 if (IsBanned(client.IPAddress))
                 {
@@ -309,7 +315,7 @@ namespace Neto.Server
         {
             var ip = GetClientIp(client);
             // Give the client 5 seconds to register
-            var checkRegistryTimer = new System.Timers.Timer(5000);
+            using var checkRegistryTimer = new System.Timers.Timer(5000);
             checkRegistryTimer.Elapsed += (sender, e) =>
             {
                 // If the client didn't register in 5 seconds then we assume it 
@@ -320,8 +326,7 @@ namespace Neto.Server
                 {
                     kickLegacyClient(client);
                 }
-                checkRegistryTimer.Dispose();
-                checkRegistryTimer = null;
+                checkRegistryTimer.Stop();
             };
             checkRegistryTimer.AutoReset = false;
             checkRegistryTimer.Enabled = true;
@@ -334,7 +339,14 @@ namespace Neto.Server
             }
             catch (Exception)
             {
-                await DropClient(client);
+                // Connection-level failure; the finally block owns cleanup.
+            }
+            finally
+            {
+                checkRegistryTimer.Stop();
+                if (_clients.TryGetValue(client.ClientGuid, out var knownClient) &&
+                    ReferenceEquals(client, knownClient))
+                    await DropClient(client);
             }
             FireOnStatus($"Client disconnected ({ip})");
         }
