@@ -422,7 +422,7 @@ namespace Neto.Server
                     break;
 
                 case PacketTypes.ObjectData:
-                    DispatchObjects(client, packet.Objects);
+                    _ = DispatchObjects(client, packet.Objects);
                     break;
             }
         }
