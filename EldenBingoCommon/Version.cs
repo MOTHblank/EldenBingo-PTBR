@@ -2,6 +2,6 @@
 {
     public static class Version
     {
-        public static string CurrentVersion => "0.19.0.2";
+        public static string CurrentVersion => "0.19.0.3";
     }
 }

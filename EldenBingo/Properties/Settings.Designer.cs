@@ -1006,5 +1006,16 @@ namespace EldenBingo.Properties {
                 this["Language"] = value;
             }
         }
+        [global::System.Configuration.UserScopedSettingAttribute()]
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        [global::System.Configuration.DefaultSettingValueAttribute("0")]
+        public int HostServerPort {
+            get {
+                return ((int)(this["HostServerPort"]));
+            }
+            set {
+                this["HostServerPort"] = value;
+            }
+        }
     }
 }

@@ -59,6 +59,15 @@ namespace EldenBingo
                 changed = true;
             }
 
+            // The previous releases shared one port for connecting and hosting.
+            // A zero sentinel marks settings that have not been migrated yet.
+            if (Properties.Settings.Default.HostServerPort == 0)
+            {
+                Properties.Settings.Default.HostServerPort = Properties.Settings.Default.Port is >= 1 and <= 65535
+                    ? Properties.Settings.Default.Port : BingoConstants.DefaultPort;
+                changed = true;
+            }
+
             if ((Properties.Settings.Default.IdentityToken?.Length ?? 0) != idTokenLength)
             {
                 Properties.Settings.Default.IdentityToken = IdentityToken.GenerateIdentityToken(idTokenLength);

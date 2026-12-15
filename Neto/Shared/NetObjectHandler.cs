@@ -72,43 +72,33 @@ namespace Neto.Shared
 
         protected async Task<Packet?[]> ReadPackets(Stream stream, CancellationTokenSource cancelToken)
         {
-            const int size = 1024;
             const int MaxPacketSize = 256 * 1024; // 256 KB max frame size
             try
             {
-                byte[] buffer = new byte[4];
-                await stream.ReadAsync(buffer, 0, 4, cancelToken.Token);
-                var numBytes = BitConverter.ToInt32(buffer, 0);
+                byte[] header = new byte[4];
+                await stream.ReadExactlyAsync(header, cancelToken.Token);
+                var numBytes = BitConverter.ToInt32(header, 0);
 
-                // Validate length header to avoid memory exhaustion / DoS
+                // Invalid client input is a connection-level event, not a fatal server error.
                 if (numBytes <= 0 || numBytes > MaxPacketSize)
                 {
-                    FireOnError($"Invalid packet length: {numBytes}");
                     cancelToken.Cancel();
+                    FireOnStatus("Invalid packet length. Dropping connection...");
                     return Array.Empty<Packet?>();
                 }
 
-                var totalBytesRead = 0;
-                buffer = new byte[size];
-                MemoryStream ms = new MemoryStream(size);
-                do
-                {
-                    var toRead = Math.Min(size, numBytes - totalBytesRead);
-                    var bytesRead = await stream.ReadAsync(buffer.AsMemory(0, toRead), cancelToken.Token);
-                    //0 bytes read when connection closed on the other end
-                    if (bytesRead == 0)
-                        cancelToken.Cancel();
-                    totalBytesRead += bytesRead;
-                    if (cancelToken.IsCancellationRequested)
-                        return Array.Empty<Packet?>();
-                    ms.Write(buffer, 0, bytesRead);
-                } while (totalBytesRead < numBytes);
-
-                return readPackets(ms.GetBuffer(), ms.Length);
+                var payload = new byte[numBytes];
+                await stream.ReadExactlyAsync(payload, cancelToken.Token);
+                return readPackets(payload, payload.Length);
             }
-            catch (Exception)
+            catch (OperationCanceledException) when (cancelToken.IsCancellationRequested)
             {
-                //Do nothing, disconnect requested
+                return Array.Empty<Packet?>();
+            }
+            catch (IOException)
+            {
+                // A truncated frame or closed transport cannot be safely resumed.
+                cancelToken.Cancel();
                 return Array.Empty<Packet?>();
             }
         }
